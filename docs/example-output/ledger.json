@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "project": "Synthetic supplier research exercise",
+  "as_of": "2026-12-12T12:00:00Z",
+  "stale_days": 30,
+  "summary": {
+    "source_count": 4,
+    "claim_count": 3,
+    "warning_count": 5,
+    "freshness_counts": {
+      "within_window": 2,
+      "stale": 1,
+      "future": 1
+    }
+  },
+  "limitations": [
+    "This report checks supplied records, not source authenticity or claim truth.",
+    "Confidence and verification status are analyst-supplied labels.",
+    "Freshness measures observation time, not publication date or source validity.",
+    "Different URLs or publishers do not establish independent corroboration."
+  ],
+  "sources": [
+    {
+      "id": "SRC-001",
+      "title": "Fictional supplier service description",
+      "publisher": "Example Supplier",
+      "url": "https://example.com/supplier/services#overview",
+      "normalized_url": "https://example.com/supplier/services",
+      "observed_at": "2026-12-01T10:00:00Z",
+      "note": "Synthetic source record; no website was consulted.",
+      "freshness": "within_window"
+    },
+    {
+      "id": "SRC-002",
+      "title": "Alternate capture of the service description",
+      "publisher": "Example Supplier",
+      "url": "HTTPS://EXAMPLE.COM/supplier/services#details",
+      "normalized_url": "https://example.com/supplier/services",
+      "observed_at": "2026-12-02T10:00:00Z",
+      "note": "Same normalized URL as SRC-001; not independent corroboration.",
+      "freshness": "within_window"
+    },
+    {
+      "id": "SRC-003",
+      "title": "Fictional historical announcement",
+      "publisher": "Example Bulletin",
+      "url": "https://example.com/bulletin?id=42&edition=archive",
+      "normalized_url": "https://example.com/bulletin?id=42&edition=archive",
+      "observed_at": "2026-10-01T10:00:00Z",
+      "note": "Deliberately old observation to demonstrate a stale flag.",
+      "freshness": "stale"
+    },
+    {
+      "id": "SRC-004",
+      "title": "Fictional release notice",
+      "publisher": "Example Supplier",
+      "url": "https://example.com/releases/future",
+      "normalized_url": "https://example.com/releases/future",
+      "observed_at": "2026-12-13T10:00:00Z",
+      "note": "Deliberately future timestamp to demonstrate a review flag.",
+      "freshness": "future"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CLM-001",
+      "text": "The fictional supplier describes a managed monitoring service.",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "confidence": "medium",
+      "verification_status": "unreviewed"
+    },
+    {
+      "id": "CLM-002",
+      "text": "A fictional announcement described a planned support expansion.",
+      "source_ids": [
+        "SRC-003"
+      ],
+      "confidence": "low",
+      "verification_status": "partially_verified"
+    },
+    {
+      "id": "CLM-003",
+      "text": "The supplier may offer round-the-clock support; this claim still needs a source.",
+      "source_ids": [],
+      "confidence": "low",
+      "verification_status": "unreviewed"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "duplicate_url",
+      "ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "message": "These source records share a normalized URL: https://example.com/supplier/services"
+    },
+    {
+      "code": "source_future",
+      "ids": [
+        "SRC-004"
+      ],
+      "message": "Observation is after as_of."
+    },
+    {
+      "code": "source_stale",
+      "ids": [
+        "SRC-003"
+      ],
+      "message": "Observation is older than 30 days."
+    },
+    {
+      "code": "unreferenced_source",
+      "ids": [
+        "SRC-004"
+      ],
+      "message": "Source is not linked to any claim."
+    },
+    {
+      "code": "unsupported_claim",
+      "ids": [
+        "CLM-003"
+      ],
+      "message": "Claim has no linked source records."
+    }
+  ]
+}
