@@ -69,7 +69,7 @@ URL normalization lowercases the scheme and host and removes the fragment. Paths
 python -m unittest discover -s tests -v
 ```
 
-Local validation: 30 tests passed on Python 3.12.16. GitHub Actions is configured for Python 3.11, 3.12, and 3.13; its badge reports the current hosted run status.
+Local validation: 30 tests passed on Python 3.12.16. [GitHub Actions](https://github.com/banksy1993/osint-source-ledger/actions/runs/49012912640) passed all 30 tests and sample report generation on Python 3.11, 3.12, and 3.13.
 
 The tests cover schema errors, URL normalization and credential rejection, duplicate keys and IDs, timestamps and exact age boundaries, claim/source relationships, HTML escaping, deterministic output, and CLI behavior that preserves prior reports on invalid input.
 
